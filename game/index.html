@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twinlight Atelier — Spot the Seven</title>
+<style>
+  :root {
+    --ink: #2b2118;
+    --paper: #f7ecd9;
+    --accent: #c75146;
+    --teal: #2a7f76;
+    --gold: #d9a441;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(1200px 700px at 50% -10%, #4a3a5e 0%, #2c2440 55%, #1e1930 100%);
+    color: var(--paper);
+    font-family: Georgia, 'Times New Roman', serif;
+    min-height: 100vh;
+  }
+  #wrap {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 14px 16px 22px;
+  }
+  header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  h1 {
+    margin: 2px 0 0;
+    font-size: 30px;
+    letter-spacing: 0.04em;
+    font-weight: 800;
+  }
+  h1 .lamp { color: var(--gold); }
+  .tagline {
+    margin: 2px 0 8px;
+    font-style: italic;
+    color: #d8c9ae;
+    font-size: 15px;
+  }
+  #stage {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 3px rgba(217, 164, 65, 0.35);
+    background: #241d38;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: crosshair;
+  }
+  #bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+  button {
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    background: linear-gradient(#fdf3dd, #f0dcb4);
+    border: 2px solid #b98d4f;
+    border-radius: 999px;
+    padding: 8px 18px;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #8a6535;
+    transition: transform 0.06s ease, box-shadow 0.06s ease;
+  }
+  button:hover { transform: translateY(-1px); box-shadow: 0 4px 0 #8a6535; }
+  button:active { transform: translateY(2px); box-shadow: 0 1px 0 #8a6535; }
+  button.primary {
+    background: linear-gradient(#e88a72, #c75146);
+    border-color: #8f352c;
+    color: #fff7ea;
+    box-shadow: 0 3px 0 #6e2820;
+  }
+  button[disabled] { opacity: 0.45; cursor: default; transform: none; }
+  .spacer { flex: 1; }
+  #scenes { display: flex; gap: 6px; flex-wrap: wrap; }
+  #scenes button {
+    padding: 6px 12px;
+    font-size: 13.5px;
+    background: rgba(247, 236, 217, 0.12);
+    color: var(--paper);
+    border-color: rgba(217, 164, 65, 0.55);
+    box-shadow: none;
+  }
+  #scenes button.on {
+    background: var(--gold);
+    color: var(--ink);
+    border-color: #a87c2a;
+  }
+  #scenes button .stars { color: #8f352c; letter-spacing: 1px; }
+  footer {
+    margin-top: 12px;
+    color: #b7a888;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  kbd {
+    background: rgba(247, 236, 217, 0.14);
+    border: 1px solid rgba(217, 164, 65, 0.5);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    padding: 0 6px;
+    font-family: inherit;
+    font-size: 12.5px;
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <header>
+    <div>
+      <h1><span class="lamp">✦</span> Twinlight Atelier</h1>
+      <p class="tagline">Two paintings, seven quiet differences. Find them all before the lamp burns down.</p>
+    </div>
+    <div id="scenes" aria-label="Choose a scene"></div>
+  </header>
+  <div id="stage">
+    <canvas id="game" width="1280" height="800"></canvas>
+  </div>
+  <div id="bar">
+    <button id="btn-hint" type="button">Hint</button>
+    <button id="btn-pause" type="button">Pause</button>
+    <button id="btn-restart" type="button">Restart scene</button>
+    <button id="btn-mode" type="button">Mode: Classic</button>
+    <span class="spacer"></span>
+    <button id="btn-sound" type="button">Sound: on</button>
+    <button id="btn-title" type="button" class="primary">Title &amp; scenes</button>
+  </div>
+  <footer>
+    Click either painting to mark a difference. Keyboard: <kbd>←↑↓→</kbd> move the brass ring,
+    <kbd>Tab</kbd> switch painting, <kbd>Enter</kbd> mark, <kbd>H</kbd> hint, <kbd>P</kbd> pause,
+    <kbd>R</kbd> restart, <kbd>1</kbd>–<kbd>6</kbd> jump to a scene.
+    A wrong mark costs a heart (and five seconds on Classic). Hints ring the neighbourhood, never the answer.
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
